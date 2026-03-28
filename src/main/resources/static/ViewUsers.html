@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | Pulse Admin</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #030712; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .table-row-hover:hover {
+            background: rgba(255, 255, 255, 0.04);
+            transition: background 0.2s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 10px; }
+    </style>
+</head>
+
+<body class="text-white min-h-screen p-4 md:p-10">
+
+    <div class="max-w-6xl mx-auto">
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4">
+            <div>
+                <div class="flex items-center space-x-2 mb-2">
+                    <div class="w-6 h-6 bg-purple-600 rounded flex items-center justify-center">
+                        <i data-lucide="users" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <span class="text-xs font-bold tracking-[0.2em] text-purple-400 uppercase">Admin Portal</span>
+                </div>
+                <h1 class="text-3xl font-black tracking-tight">Registered Users</h1>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <div class="relative">
+                    <i data-lucide="search" class="absolute left-3 top-2.5 w-4 h-4 text-gray-500"></i>
+                    <input type="text" placeholder="Search users..." 
+                        class="pl-10 pr-4 py-2 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 text-sm w-64">
+                </div>
+                <a href="AdminDash.html" class="glass px-4 py-2 rounded-xl text-sm font-semibold hover:bg-white/10 transition flex items-center">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 mr-2"></i> Dashboard
+                </a>
+            </div>
+        </div>
+
+        <div class="glass rounded-[2rem] overflow-hidden shadow-2xl">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-white/5 text-gray-400 text-xs uppercase tracking-widest font-bold">
+                            <th class="px-8 py-5">User</th>
+                            <th class="px-6 py-5">Username</th>
+                            <th class="px-6 py-5">Contact Details</th>
+                            <th class="px-6 py-5">Status</th>
+                            <th class="px-6 py-5 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-table-body" class="divide-y divide-white/5">
+                        <tr>
+                            <td colspan="5" class="px-8 py-20 text-center">
+                                <div class="flex flex-col items-center">
+                                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500 mb-4"></div>
+                                    <p class="text-gray-500 animate-pulse">Retrieving user database...</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-6 flex justify-between items-center px-4">
+            <p id="user-count" class="text-sm text-gray-500 italic">Total: 0 users registered</p>
+            <div class="flex space-x-4">
+                <button class="text-xs text-gray-500 hover:text-white transition">Export CSV</button>
+                <button class="text-xs text-gray-500 hover:text-white transition">Print Report</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+
+            const base = "http://localhost:8080";
+            const body = document.getElementById("user-table-body");
+            const countDisplay = document.getElementById("user-count");
+
+            fetch(base + "/api/users")
+                .then(r => r.json())
+                .then(users => {
+                    body.innerHTML = "";
+                    countDisplay.textContent = `Total: ${users.length} users registered`;
+
+                    if (!users.length) {
+                        body.innerHTML = `<tr><td colspan="5" class="px-8 py-20 text-center text-gray-500"><i data-lucide="user-minus" class="mx-auto mb-2 opacity-20"></i> No users found</td></tr>`;
+                        lucide.createIcons();
+                        return;
+                    }
+
+                    users.forEach(u => {
+                        const tr = document.createElement("tr");
+                        tr.className = "table-row-hover group transition-all duration-300";
+
+                        // Generate a random color for avatar placeholder
+                        const colors = ['bg-blue-500', 'bg-purple-500', 'bg-emerald-500', 'bg-amber-500'];
+                        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                        const initials = (u.firstname[0] + (u.lastname ? u.lastname[0] : "")).toUpperCase();
+
+                        tr.innerHTML = `
+                            <td class="px-8 py-4">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 ${randomColor} rounded-xl flex items-center justify-center font-bold text-sm shadow-lg mr-4">
+                                        ${initials}
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-white">${u.firstname} ${u.lastname || ""}</div>
+                                        <div class="text-xs text-gray-500">ID: #USR-${Math.floor(Math.random()*9000)+1000}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="bg-white/5 border border-white/10 px-3 py-1 rounded-full text-xs font-mono text-blue-400">@${u.username}</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm">${u.mailid}</div>
+                                <div class="text-xs text-gray-500">${u.phone || "No phone linked"}</div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="flex items-center text-xs text-emerald-400">
+                                    <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full mr-2 animate-pulse"></span>
+                                    Active
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <div class="flex justify-end space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <button class="p-2 hover:bg-blue-500/20 text-blue-400 rounded-lg transition" title="Edit User">
+                                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                    </button>
+                                    <button class="p-2 hover:bg-red-500/20 text-red-400 rounded-lg transition" title="Suspend User">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        `;
+                        body.appendChild(tr);
+                    });
+                    lucide.createIcons();
+                })
+                .catch(() => {
+                    body.innerHTML = `<tr><td colspan="5" class="px-8 py-20 text-center text-red-400 font-medium">
+                        <i data-lucide="alert-circle" class="mx-auto mb-2"></i> Failed to connect to backend server
+                    </td></tr>`;
+                    lucide.createIcons();
+                });
+        });
+    </script>
+</body>
+</html>

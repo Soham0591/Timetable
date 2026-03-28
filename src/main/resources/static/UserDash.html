@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Pulse Music</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #030712; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .sidebar-link:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: #60a5fa;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body class="text-white min-h-screen flex">
+
+    <aside class="w-64 glass border-r border-white/5 hidden md:flex flex-col p-6 fixed h-full z-20">
+        <div class="flex items-center space-x-2 mb-10">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="text-xl font-black italic tracking-tighter">PULSE</span>
+        </div>
+
+        <nav class="flex-grow space-y-2">
+            <a href="#" class="sidebar-link flex items-center p-3 rounded-xl transition text-blue-400 bg-blue-500/10 font-semibold">
+                <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i> Overview
+            </a>
+            <a href="BrowseSongs.html" class="sidebar-link flex items-center p-3 rounded-xl transition text-gray-400">
+                <i data-lucide="music" class="w-5 h-5 mr-3"></i> Browse Music
+            </a>
+            <a href="#" class="sidebar-link flex items-center p-3 rounded-xl transition text-gray-400">
+                <i data-lucide="heart" class="w-5 h-5 mr-3"></i> Favorites
+            </a>
+            <a href="#" class="sidebar-link flex items-center p-3 rounded-xl transition text-gray-400">
+                <i data-lucide="list-music" class="w-5 h-5 mr-3"></i> Playlists
+            </a>
+        </nav>
+
+        <div class="pt-6 border-t border-white/5">
+            <button onclick="logout()" class="flex items-center p-3 w-full rounded-xl text-red-400 hover:bg-red-500/10 transition">
+                <i data-lucide="log-out" class="w-5 h-5 mr-3"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-grow md:ml-64 p-6 md:p-12">
+        
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-black tracking-tight">Welcome Back<span class="text-blue-500">.</span></h1>
+                <p class="text-gray-400 mt-1">Ready to find your rhythm today?</p>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="p-2 glass rounded-full hover:bg-white/10 transition">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                </button>
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-purple-600 border border-white/20 flex items-center justify-center font-bold">
+                    U
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="glass p-6 rounded-[2rem]">
+                <p class="text-gray-500 text-xs uppercase tracking-widest font-bold mb-1">Time Listened</p>
+                <h3 class="text-2xl font-bold">12.5 Hours</h3>
+            </div>
+            <div class="glass p-6 rounded-[2rem]">
+                <p class="text-gray-500 text-xs uppercase tracking-widest font-bold mb-1">Saved Songs</p>
+                <h3 class="text-2xl font-bold">48 Tracks</h3>
+            </div>
+            <div class="glass p-6 rounded-[2rem]">
+                <p class="text-gray-500 text-xs uppercase tracking-widest font-bold mb-1">Current Plan</p>
+                <h3 class="text-2xl font-bold text-blue-400">Pulse Free</h3>
+            </div>
+        </div>
+
+        <h2 class="text-xl font-bold mb-6 flex items-center">
+            <i data-lucide="sparkles" class="w-5 h-5 mr-2 text-yellow-400"></i> Quick Actions
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <a href="BrowseSongs.html" class="action-card glass p-8 rounded-[2.5rem] flex flex-col items-center text-center transition-all duration-300 group">
+                <div class="w-16 h-16 bg-blue-600/20 text-blue-400 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <i data-lucide="search" class="w-8 h-8"></i>
+                </div>
+                <h4 class="font-bold text-lg">Browse Music</h4>
+                <p class="text-sm text-gray-500 mt-2">Discover new tracks and artists</p>
+            </a>
+
+            <a href="index.html" class="action-card glass p-8 rounded-[2.5rem] flex flex-col items-center text-center transition-all duration-300 group">
+                <div class="w-16 h-16 bg-purple-600/20 text-purple-400 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <i data-lucide="trending-up" class="w-8 h-8"></i>
+                </div>
+                <h4 class="font-bold text-lg">Trending Now</h4>
+                <p class="text-sm text-gray-500 mt-2">What the world is listening to</p>
+            </a>
+
+            <a href="#" class="action-card glass p-8 rounded-[2.5rem] flex flex-col items-center text-center transition-all duration-300 group">
+                <div class="w-16 h-16 bg-green-600/20 text-green-400 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <i data-lucide="settings" class="w-8 h-8"></i>
+                </div>
+                <h4 class="font-bold text-lg">Account Settings</h4>
+                <p class="text-sm text-gray-500 mt-2">Update your preferences</p>
+            </a>
+
+            <a href="#" class="action-card glass p-8 rounded-[2.5rem] flex flex-col items-center text-center transition-all duration-300 group border-dashed border-blue-500/30">
+                <div class="w-16 h-16 bg-yellow-600/20 text-yellow-400 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <i data-lucide="crown" class="w-8 h-8"></i>
+                </div>
+                <h4 class="font-bold text-lg">Go Premium</h4>
+                <p class="text-sm text-gray-500 mt-2">Unlock high-quality audio</p>
+            </a>
+
+        </div>
+
+        <div class="md:hidden fixed bottom-0 left-0 right-0 glass border-t border-white/10 p-4 flex justify-around items-center z-50">
+            <i data-lucide="home" class="w-6 h-6 text-blue-400"></i>
+            <i data-lucide="search" class="w-6 h-6 text-gray-500"></i>
+            <i data-lucide="heart" class="w-6 h-6 text-gray-500"></i>
+            <i data-lucide="user" class="w-6 h-6 text-gray-500"></i>
+        </div>
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        function logout() {
+            // Clear any stored user session
+            localStorage.removeItem("user_id");
+            // Redirect to home
+            location.href = "index.html";
+        }
+
+        // Optional: Check if user is logged in
+        window.onload = () => {
+            const userId = localStorage.getItem("user_id");
+            if (!userId) {
+                // You could redirect to login here if you want to force it
+                console.log("No user session found");
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Pulse | Create Account</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(100px);
+        }
+
+        input::placeholder { color: #6b7280; }
+    </style>
+</head>
+
+<body class="bg-gray-950 text-white min-h-screen flex flex-col items-center justify-center p-6 overflow-x-hidden">
+
+    <div class="bg-glow -top-40 -left-40 animate-pulse"></div>
+    <div class="bg-glow -bottom-40 -right-40 animate-pulse" style="animation-delay: 1s;"></div>
+
+    <a href="index.html" class="flex items-center space-x-2 mb-8 relative z-10 group">
+        <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform">
+            <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+        </div>
+        <span class="text-3xl font-black tracking-tighter italic">PULSE</span>
+    </a>
+
+    <div class="glass p-8 md:p-12 rounded-[2.5rem] w-full max-w-2xl shadow-2xl relative z-10">
+        
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-extrabold tracking-tight">Get Started</h2>
+            <p class="text-gray-400 mt-2">Create your account to start streaming.</p>
+        </div>
+
+        <p id="response-message" class="text-center mb-6 text-sm font-medium h-5 transition-all"></p>
+
+        <form id="register-form" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            
+            <div class="relative">
+                <i data-lucide="user" class="absolute left-4 top-3.5 w-5 h-5 text-gray-500"></i>
+                <input type="text" name="firstname" placeholder="First Name" required 
+                    class="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition">
+            </div>
+
+            <div class="relative">
+                <i data-lucide="user" class="absolute left-4 top-3.5 w-5 h-5 text-gray-500"></i>
+                <input type="text" name="lastname" placeholder="Last Name" 
+                    class="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition">
+            </div>
+
+            <div class="relative md:col-span-2">
+                <i data-lucide="at-sign" class="absolute left-4 top-3.5 w-5 h-5 text-gray-500"></i>
+                <input type="text" name="username" placeholder="Choose Username" required 
+                    class="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition">
+            </div>
+
+            <div class="relative md:col-span-2">
+                <i data-lucide="mail" class="absolute left-4 top-3.5 w-5 h-5 text-gray-500"></i>
+                <input type="email" name="mailid" placeholder="Email Address" required 
+                    class="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition">
+            </div>
+
+            <div class="relative">
+                <i data-lucide="lock" class="absolute left-4 top-3.5 w-5 h-5 text-gray-500"></i>
+                <input type="password" id="password" name="password" placeholder="Password" required 
+                    class="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition">
+            </div>
+
+            <div class="relative">
+                <i data-lucide="shield-check" class="absolute left-4 top-3.5 w-5 h-5 text-gray-500"></i>
+                <input type="password" id="confirm-password" placeholder="Confirm Password" required 
+                    class="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition">
+            </div>
+
+            <div class="relative md:col-span-2">
+                <i data-lucide="phone" class="absolute left-4 top-3.5 w-5 h-5 text-gray-500"></i>
+                <input type="tel" name="phone" placeholder="Phone Number (Optional)" 
+                    class="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition">
+            </div>
+
+            <button id="reg-btn" class="md:col-span-2 mt-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 rounded-2xl font-bold hover:scale-[1.01] active:scale-[0.99] transition shadow-xl flex items-center justify-center space-x-2">
+                <span>Create Pulse Account</span>
+                <i data-lucide="user-plus" class="w-5 h-5"></i>
+            </button>
+
+        </form>
+
+        <div class="mt-8 text-center text-gray-400 text-sm">
+            Already have an account? 
+            <a href="loginUser.html" class="text-blue-400 font-bold hover:text-blue-300 ml-1">Log in here</a>
+        </div>
+    </div>
+
+    <div class="mt-8 flex space-x-6 relative z-10">
+        <a href="index.html" class="text-gray-500 hover:text-white transition text-xs uppercase tracking-widest flex items-center">
+            <i data-lucide="arrow-left" class="w-3 h-3 mr-2"></i> Home
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+
+            const form = document.getElementById("register-form");
+            const msg = document.getElementById("response-message");
+            const btn = document.getElementById("reg-btn");
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                // Validation
+                if(form.password.value !== document.getElementById("confirm-password").value){
+                    msg.textContent = "Passwords do not match";
+                    msg.className = "text-red-400 text-center mb-6";
+                    return;
+                }
+
+                // Loading State
+                btn.innerHTML = `<span class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></span>`;
+                btn.disabled = true;
+
+                const payload = {
+                    firstname: form.firstname.value,
+                    lastname: form.lastname.value,
+                    username: form.username.value,
+                    password: form.password.value,
+                    mailid: form.mailid.value,
+                    phone: form.phone.value
+                };
+
+                fetch("http://localhost:8080/api/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.message) {
+                        msg.textContent = "Account Created! Redirecting to login...";
+                        msg.className = "text-green-400 text-center mb-6";
+                        form.reset();
+                        setTimeout(() => location.href = "loginUser.html", 2000);
+                    } else {
+                        msg.textContent = res.error || "Registration failed";
+                        msg.className = "text-red-400 text-center mb-6";
+                        resetBtn();
+                    }
+                })
+                .catch(() => {
+                    msg.textContent = "Server connection error";
+                    msg.className = "text-red-400 text-center mb-6";
+                    resetBtn();
+                });
+            });
+
+            function resetBtn() {
+                btn.disabled = false;
+                btn.innerHTML = `<span>Create Pulse Account</span><i data-lucide="user-plus" class="w-5 h-5"></i>`;
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>

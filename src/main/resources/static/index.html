@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse Music | Feel the Rhythm</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* User Menu Animation */
+        #user-menu {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.95) translateY(-10px);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #user-menu.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* CUSTOM ATTRACTIVE SEEK BAR */
+        .seek-container:hover #seek-slider { height: 6px; }
+
+        #seek-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, #3b82f6 0%, rgba(255, 255, 255, 0.1) 0%);
+            border-radius: 10px;
+            outline: none;
+            transition: height 0.2s ease;
+            cursor: pointer;
+        }
+
+        #seek-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .seek-container:hover #seek-slider::-webkit-slider-thumb { opacity: 1; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 10px; }
+
+        .song-card:hover .play-overlay { opacity: 1; }
+    </style>
+</head>
+
+<body class="bg-gray-950 text-white pb-32">
+
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="main-nav">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 bg-gradient-to-tr from-purple-600 to-blue-500 rounded-lg flex items-center justify-center">
+                <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="text-2xl font-black tracking-tighter italic">PULSE</span>
+        </div>
+
+        <div class="hidden md:flex space-x-10 font-medium text-sm uppercase tracking-widest">
+            <a href="#" class="text-white border-b-2 border-blue-500 pb-1">Home</a>
+            <a href="BrowseSongs.html" class="text-gray-400 hover:text-white transition">Discover</a>
+        </div>
+
+        <div class="relative">
+            <button id="user-menu-button" class="flex items-center space-x-2 p-1 pr-3 rounded-full hover:bg-white/10 transition">
+                <div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center border border-white/20">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400"></i>
+            </button>
+            <div id="user-menu" class="absolute right-0 mt-3 w-56 glass rounded-2xl py-2 shadow-2xl overflow-hidden">
+                <a href="loginUser.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition">
+                    <i data-lucide="log-in" class="w-4 h-4 mr-3 text-blue-400"></i> Login User
+                </a>
+                <a href="loginAdmin.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition">
+                    <i data-lucide="shield-check" class="w-4 h-4 mr-3 text-purple-400"></i> Admin Panel
+                </a>
+                <hr class="border-white/10 my-1">
+                <a href="register.html" class="flex items-center px-4 py-3 hover:bg-white/10 transition font-bold text-blue-400">
+                    <i data-lucide="user-plus" class="w-4 h-4 mr-3"></i> Create Account
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<section class="relative h-screen flex flex-col items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=2070" class="w-full h-full object-cover brightness-50" alt="Music">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-gray-950/50 to-gray-950"></div>
+    </div>
+    <div class="relative z-10 text-center px-6">
+        <h1 class="text-7xl md:text-9xl font-black mb-8 tracking-tighter">PULSE<span class="text-blue-600">.</span></h1>
+        <a href="#songs-section" class="bg-white text-black font-bold px-10 py-4 rounded-full hover:scale-105 transition shadow-lg inline-flex items-center">
+            <i data-lucide="play" class="fill-current mr-2 w-5 h-5"></i> Start Listening
+        </a>
+    </div>
+</section>
+
+<section id="songs-section" class="py-24">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-extrabold mb-12">Trending Now</h2>
+        <div id="songs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-gray-900/50 h-80 rounded-2xl animate-pulse"></div>
+        </div>
+    </div>
+</section>
+
+<div id="player-bar" class="fixed bottom-0 left-0 right-0 glass border-t border-white/10 p-4 z-[60] transform translate-y-full transition-transform duration-500">
+    <div class="container mx-auto">
+
+        <div class="seek-container flex flex-col w-full group mb-3 px-2">
+            <div class="flex items-center justify-between mb-1">
+                <span id="current-time" class="text-[10px] font-bold text-blue-500">0:00</span>
+                <span id="total-duration" class="text-[10px] font-bold text-gray-500">0:00</span>
+            </div>
+            <input type="range" id="seek-slider" value="0" step="0.1" class="w-full">
+        </div>
+
+        <div class="flex items-center justify-between">
+            <div class="flex items-center w-1/3">
+                <img id="now-playing-img" src="" class="w-12 h-12 rounded-lg object-cover shadow-lg border border-white/10">
+                <div class="ml-4 overflow-hidden">
+                    <h4 id="now-playing-title" class="font-bold text-sm truncate">Song Title</h4>
+                    <p id="now-playing-artist" class="text-xs text-gray-400 truncate">Artist</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center w-1/3">
+                <div class="flex items-center space-x-8">
+                    <button id="prev-btn" class="text-gray-400 hover:text-white transition"><i data-lucide="skip-back"></i></button>
+                    <button id="master-play-pause" class="bg-white text-black p-4 rounded-full hover:scale-110 transition shadow-xl">
+                        <i data-lucide="play" class="w-6 h-6 fill-current"></i>
+                    </button>
+                    <button id="next-btn" class="text-gray-400 hover:text-white transition"><i data-lucide="skip-forward"></i></button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end w-1/3 space-x-3">
+                <i data-lucide="volume-2" class="w-4 h-4 text-gray-400"></i>
+                <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1"
+                       class="w-24 h-1 bg-gray-700 rounded-lg appearance-none accent-blue-500">
+            </div>
+        </div>
+    </div>
+    <audio id="global-player" class="hidden"></audio>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        lucide.createIcons();
+
+        const player = document.getElementById("global-player");
+        const playerBar = document.getElementById("player-bar");
+        const masterPlayBtn = document.getElementById("master-play-pause");
+        const seekSlider = document.getElementById("seek-slider");
+        const volumeSlider = document.getElementById("volume-slider");
+        const currentTimeLabel = document.getElementById("current-time");
+        const totalDurationLabel = document.getElementById("total-duration");
+        const grid = document.getElementById("songs-grid");
+
+        let allSongs = [];
+        let currentIdx = -1;
+
+        // 1. Fetch Songs
+        fetch("/api/songs")
+            .then(r => r.json())
+            .then(songs => {
+                allSongs = songs;
+                renderSongs(allSongs);
+            })
+            .catch(() => grid.innerHTML = "<p class='text-center col-span-full'>Server offline.</p>");
+
+        function renderSongs(songs) {
+            grid.innerHTML = "";
+            // Shuffle and show top 4 for Trending
+            const trending = [...songs].sort(() => 0.5 - Math.random()).slice(0, 4);
+
+            trending.forEach((song) => {
+                const index = songs.indexOf(song); // Keep real index for playback
+                let cover = song.cover_path.startsWith('/') ? song.cover_path : '/' + song.cover_path;
+
+                const card = document.createElement("div");
+                card.className = "song-card group bg-gray-900/40 rounded-2xl p-4 border border-white/5 hover:border-blue-500/50 transition-all cursor-pointer";
+                card.onclick = () => playSong(index);
+                card.innerHTML = `
+                    <div class="relative overflow-hidden rounded-xl aspect-square">
+                        <img src="${cover}" class="w-full h-full object-cover transition group-hover:scale-110" onerror="this.src='https://placehold.co/400x400?text=No+Cover'">
+                        <div class="play-overlay absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 transition">
+                            <i data-lucide="play" class="text-white fill-current w-12 h-12"></i>
+                        </div>
+                    </div>
+                    <h3 class="mt-4 font-bold truncate">${song.title}</h3>
+                    <p class="text-gray-400 text-sm truncate">${song.artist}</p>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function playSong(index) {
+            if (index < 0 || index >= allSongs.length) return;
+            currentIdx = index;
+            const song = allSongs[index];
+
+            let cover = song.cover_path.startsWith('/') ? song.cover_path : '/' + song.cover_path;
+            let audio = song.audio_path.startsWith('/') ? song.audio_path : '/' + song.audio_path;
+
+            document.getElementById("now-playing-img").src = cover;
+            document.getElementById("now-playing-title").innerText = song.title;
+            document.getElementById("now-playing-artist").innerText = song.artist;
+
+            player.src = audio;
+            player.play();
+            playerBar.classList.remove("translate-y-full");
+            updateMasterIcon(true);
+        }
+
+        // 2. Seek Bar Logic
+        player.ontimeupdate = () => {
+            if (!isNaN(player.duration)) {
+                const percentage = (player.currentTime / player.duration) * 100;
+                seekSlider.value = percentage;
+                seekSlider.style.background = `linear-gradient(to right, #3b82f6 ${percentage}%, rgba(255, 255, 255, 0.1) ${percentage}%)`;
+                currentTimeLabel.innerText = formatTime(player.currentTime);
+                totalDurationLabel.innerText = formatTime(player.duration);
+            }
+        };
+
+        seekSlider.oninput = () => {
+            const percentage = seekSlider.value;
+            const time = (percentage / 100) * player.duration;
+            player.currentTime = time;
+            seekSlider.style.background = `linear-gradient(to right, #3b82f6 ${percentage}%, rgba(255, 255, 255, 0.1) ${percentage}%)`;
+        };
+
+        // 3. Volume
+        volumeSlider.oninput = () => {
+            player.volume = volumeSlider.value;
+        };
+
+        // 4. Controls
+        document.getElementById("next-btn").onclick = () => playSong((currentIdx + 1) % allSongs.length);
+        document.getElementById("prev-btn").onclick = () => playSong((currentIdx - 1 + allSongs.length) % allSongs.length);
+        player.onended = () => document.getElementById("next-btn").click();
+
+        masterPlayBtn.onclick = () => {
+            if (!player.src || player.src === window.location.href) return;
+            if (player.paused) { player.play(); updateMasterIcon(true); }
+            else { player.pause(); updateMasterIcon(false); }
+        };
+
+        function updateMasterIcon(isPlaying) {
+            masterPlayBtn.innerHTML = `<i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-6 h-6 fill-current"></i>`;
+            lucide.createIcons();
+        }
+
+        function formatTime(s) {
+            const min = Math.floor(s / 60);
+            const sec = Math.floor(s % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        // UI: Navbar & Menu
+        const nav = document.getElementById("main-nav");
+        window.onscroll = () => {
+            if (window.scrollY > 50) nav.classList.add("glass", "py-2");
+            else nav.classList.remove("glass", "py-2");
+        };
+
+        document.getElementById("user-menu-button").onclick = (e) => {
+            e.stopPropagation();
+            document.getElementById("user-menu").classList.toggle("open");
+        };
+        document.onclick = () => document.getElementById("user-menu").classList.remove("open");
+    });
+</script>
+</body>
+</html>

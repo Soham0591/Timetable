@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Command Center | Pulse</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #030712; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .admin-sidebar-link:hover {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(168, 85, 247, 0.4);
+            background: rgba(168, 85, 247, 0.03);
+        }
+    </style>
+</head>
+
+<body class="text-white min-h-screen flex">
+
+    <aside class="w-68 glass border-r border-white/5 hidden lg:flex flex-col p-8 fixed h-full z-20">
+        <div class="flex items-center space-x-3 mb-12">
+            <div class="w-10 h-10 bg-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/20">
+                <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-2xl font-black tracking-tighter italic">PULSE<span class="text-purple-500">.</span></span>
+        </div>
+
+        <nav class="flex-grow space-y-2">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-bold mb-4 px-4">Management</p>
+            <a href="#" class="admin-sidebar-link flex items-center p-3 rounded-2xl transition text-purple-400 bg-purple-500/10 font-semibold">
+                <i data-lucide="layout-grid" class="w-5 h-5 mr-3"></i> Dashboard
+            </a>
+            <a href="ViewUsers.html" class="admin-sidebar-link flex items-center p-3 rounded-2xl transition text-gray-400">
+                <i data-lucide="users" class="w-5 h-5 mr-3"></i> User Database
+            </a>
+            <a href="DeleteSong.html" class="admin-sidebar-link flex items-center p-3 rounded-2xl transition text-gray-400">
+                <i data-lucide="music-2" class="w-5 h-5 mr-3"></i> Content Library
+            </a>
+            <a href="#" class="admin-sidebar-link flex items-center p-3 rounded-2xl transition text-gray-400">
+                <i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i> Analytics
+            </a>
+        </nav>
+
+        <div class="pt-8 border-t border-white/5">
+            <a href="index.html" class="flex items-center p-3 w-full rounded-2xl text-gray-400 hover:text-white transition">
+                <i data-lucide="log-out" class="w-5 h-5 mr-3"></i> Exit Portal
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-grow lg:ml-64 p-6 md:p-12">
+        
+        <header class="flex flex-col md:flex-row justify-between md:items-center mb-12 gap-4">
+            <div>
+                <h1 class="text-4xl font-black tracking-tight">System Console</h1>
+                <p class="text-gray-500 mt-1">Administrator Control Panel</p>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="text-right hidden md:block">
+                    <p class="text-sm font-bold">Admin Session</p>
+                    <p class="text-xs text-emerald-400 flex items-center justify-end">
+                        <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full mr-2 animate-pulse"></span> Encrypted
+                    </p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl glass border border-purple-500/30 flex items-center justify-center">
+                    <i data-lucide="terminal" class="w-6 h-6 text-purple-400"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="stat-card p-6 rounded-[2rem]">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-2 bg-blue-500/10 rounded-lg"><i data-lucide="users" class="w-5 h-5 text-blue-400"></i></div>
+                    <span class="text-xs font-bold text-emerald-400">+12%</span>
+                </div>
+                <h3 class="text-3xl font-black">1,284</h3>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mt-1">Total Users</p>
+            </div>
+            <div class="stat-card p-6 rounded-[2rem]">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-2 bg-purple-500/10 rounded-lg"><i data-lucide="music" class="w-5 h-5 text-purple-400"></i></div>
+                    <span class="text-xs font-bold text-emerald-400">+4%</span>
+                </div>
+                <h3 class="text-3xl font-black">452</h3>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mt-1">Tracks Uploaded</p>
+            </div>
+            <div class="stat-card p-6 rounded-[2rem]">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-2 bg-amber-500/10 rounded-lg"><i data-lucide="server" class="w-5 h-5 text-amber-400"></i></div>
+                    <span class="text-xs font-bold text-emerald-400">Stable</span>
+                </div>
+                <h3 class="text-3xl font-black">99.9%</h3>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mt-1">Server Uptime</p>
+            </div>
+            <div class="stat-card p-6 rounded-[2rem]">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-2 bg-red-500/10 rounded-lg"><i data-lucide="activity" class="w-5 h-5 text-red-400"></i></div>
+                    <span class="text-xs font-bold text-gray-500">Normal</span>
+                </div>
+                <h3 class="text-3xl font-black">42ms</h3>
+                <p class="text-gray-500 text-xs uppercase tracking-widest mt-1">API Latency</p>
+            </div>
+        </div>
+
+        <h2 class="text-xl font-bold mb-6 flex items-center">
+            <i data-lucide="zap" class="w-5 h-5 mr-2 text-purple-500"></i> Critical Actions
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <a href="AddSong.html" class="action-card glass p-10 rounded-[2.5rem] flex flex-col items-center text-center transition-all group">
+                <div class="w-20 h-20 bg-emerald-500/10 text-emerald-400 rounded-[2rem] flex items-center justify-center mb-6 group-hover:scale-110 transition duration-500">
+                    <i data-lucide="plus-circle" class="w-10 h-10"></i>
+                </div>
+                <h4 class="font-bold text-xl">Upload Content</h4>
+                <p class="text-sm text-gray-500 mt-2">Deploy new tracks to the global library</p>
+            </a>
+
+            <a href="BrowseSongs.html" class="action-card glass p-10 rounded-[2.5rem] flex flex-col items-center text-center transition-all group">
+                <div class="w-20 h-20 bg-blue-500/10 text-blue-400 rounded-[2rem] flex items-center justify-center mb-6 group-hover:scale-110 transition duration-500">
+                    <i data-lucide="eye" class="w-10 h-10"></i>
+                </div>
+                <h4 class="font-bold text-xl">Review Library</h4>
+                <p class="text-sm text-gray-500 mt-2">Preview live tracks as a user</p>
+            </a>
+
+            <a href="ViewUsers.html" class="action-card glass p-10 rounded-[2.5rem] flex flex-col items-center text-center transition-all group">
+                <div class="w-20 h-20 bg-purple-500/10 text-purple-400 rounded-[2rem] flex items-center justify-center mb-6 group-hover:scale-110 transition duration-500">
+                    <i data-lucide="users" class="w-10 h-10"></i>
+                </div>
+                <h4 class="font-bold text-xl">User Manager</h4>
+                <p class="text-sm text-gray-500 mt-2">Monitor registration and activity</p>
+            </a>
+
+        </div>
+
+        <p class="mt-20 text-center text-gray-600 text-xs tracking-widest uppercase">Pulse Admin Engine v2.0.4</p>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

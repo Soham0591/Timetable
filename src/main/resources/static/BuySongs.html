@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Pulse Music</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #030712; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .custom-checkbox:checked {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+        }
+
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+
+<body class="text-white min-h-screen p-4 md:p-10">
+
+    <div class="max-w-5xl mx-auto">
+        
+        <div class="flex items-center justify-between mb-10">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <i data-lucide="shopping-cart" class="w-6 h-6 text-white"></i>
+                </div>
+                <h1 class="text-3xl font-black tracking-tight">Purchase Tracks</h1>
+            </div>
+            <a href="UserDash.html" class="glass px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10 transition flex items-center">
+                <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="lg:col-span-2 space-y-4">
+                <div class="flex items-center justify-between px-4 mb-2 text-gray-500 text-xs uppercase font-bold tracking-widest">
+                    <span>Select Tracks</span>
+                    <span>Quantity</span>
+                </div>
+
+                <form id="purchase-form" class="space-y-4 no-scrollbar overflow-y-auto max-h-[65vh] pr-2">
+                    <div id="songs-list" class="space-y-3">
+                        <div class="glass p-12 rounded-[2rem] text-center">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto mb-4"></div>
+                            <p class="text-gray-500">Loading catalog...</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="lg:col-span-1">
+                <div class="glass p-8 rounded-[2.5rem] sticky top-10 border-blue-500/20 shadow-2xl">
+                    <h2 class="text-xl font-bold mb-6 flex items-center">
+                        <i data-lucide="receipt" class="w-5 h-5 mr-2 text-blue-400"></i> Order Summary
+                    </h2>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between text-gray-400">
+                            <span>Selected Items</span>
+                            <span id="summary-count">0</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Price Per Track</span>
+                            <span>$1.29</span>
+                        </div>
+                        <div class="border-t border-white/5 pt-4 flex justify-between items-center">
+                            <span class="text-lg font-bold">Total Price</span>
+                            <span id="summary-total" class="text-2xl font-black text-blue-400">$0.00</span>
+                        </div>
+                    </div>
+
+                    <p id="response" class="text-center mb-4 text-xs font-medium min-h-[20px]"></p>
+
+                    <button form="purchase-form" id="checkout-btn" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 py-4 rounded-2xl font-bold hover:scale-[1.02] active:scale-[0.98] transition shadow-xl flex items-center justify-center space-x-2">
+                        <span>Complete Purchase</span>
+                        <i data-lucide="credit-card" class="w-5 h-5"></i>
+                    </button>
+                    
+                    <p class="mt-4 text-[10px] text-center text-gray-600 uppercase tracking-widest">Secure encrypted checkout</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const base = "http://localhost:8080";
+        const list = document.getElementById("songs-list");
+        const form = document.getElementById("purchase-form");
+        const responseMsg = document.getElementById("response");
+        const countDisplay = document.getElementById("summary-count");
+        const totalDisplay = document.getElementById("summary-total");
+
+        const PRICE_PER_SONG = 1.29;
+
+        // Fetch Catalog
+        fetch(base + "/api/songs")
+            .then(r => r.json())
+            .then(songs => {
+                list.innerHTML = "";
+                if(!songs.length) {
+                    list.innerHTML = `<div class="glass p-10 rounded-3xl text-center text-gray-500">No songs available</div>`;
+                    return;
+                }
+
+                songs.forEach(song => {
+                    const cover = song.cover_path ? (song.cover_path.startsWith('http') ? song.cover_path : base + song.cover_path) : "https://placehold.co/80";
+                    
+                    const div = document.createElement("div");
+                    div.className = "glass p-4 rounded-3xl flex items-center gap-4 transition-all hover:bg-white/5 border-transparent hover:border-blue-500/30 group";
+                    
+                    div.innerHTML = `
+                        <input type="checkbox" data-id="${song.song_id}" class="h-6 w-6 rounded-lg bg-white/5 border-white/10 custom-checkbox transition cursor-pointer">
+                        
+                        <img src="${cover}" class="w-16 h-16 object-cover rounded-2xl shadow-lg">
+
+                        <div class="flex-grow">
+                            <h3 class="font-bold text-white group-hover:text-blue-400 transition">${song.title}</h3>
+                            <p class="text-xs text-gray-500">${song.artist}</p>
+                        </div>
+
+                        <div class="flex items-center bg-black/40 rounded-xl p-1 border border-white/5">
+                            <input type="number" min="1" value="1" id="qty-${song.song_id}" 
+                                class="w-12 bg-transparent text-center text-sm font-bold focus:outline-none">
+                        </div>
+                    `;
+                    list.appendChild(div);
+                });
+                
+                // Add event listeners for total calculation
+                document.querySelectorAll('input[type="checkbox"], input[type="number"]').forEach(input => {
+                    input.addEventListener('change', updateSummary);
+                });
+
+                lucide.createIcons();
+            });
+
+        function updateSummary() {
+            const checkedItems = document.querySelectorAll("#songs-list input[type='checkbox']:checked");
+            let totalQty = 0;
+            
+            checkedItems.forEach(cb => {
+                const qtyInput = document.getElementById("qty-" + cb.dataset.id);
+                totalQty += parseInt(qtyInput.value);
+            });
+
+            countDisplay.textContent = checkedItems.length;
+            totalDisplay.textContent = `$${(totalQty * PRICE_PER_SONG).toFixed(2)}`;
+        }
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("checkout-btn");
+            const selected = [];
+
+            document.querySelectorAll("#songs-list input[type='checkbox']:checked").forEach(cb => {
+                const id = cb.dataset.id;
+                const qty = document.getElementById("qty-" + id).value;
+                selected.push({ song_id: id, quantity: qty });
+            });
+
+            if(selected.length === 0) {
+                responseMsg.textContent = "Please select at least one song.";
+                responseMsg.className = "text-center mb-4 text-xs font-medium text-amber-400";
+                return;
+            }
+
+            // Loading state
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></span>`;
+
+            fetch(base + "/api/songs/purchase", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ items: selected })
+            })
+            .then(r => r.json())
+            .then(res => {
+                responseMsg.textContent = res.message || res.error;
+                responseMsg.className = res.message ? "text-green-400" : "text-red-400";
+                responseMsg.classList.add("text-center", "mb-4", "text-xs", "font-medium");
+                
+                if(res.message) {
+                    setTimeout(() => location.href = "UserDash.html", 2000);
+                } else {
+                    resetBtn(btn);
+                }
+            })
+            .catch(() => {
+                responseMsg.textContent = "Server error";
+                responseMsg.className = "text-red-400 text-center mb-4 text-xs font-medium";
+                resetBtn(btn);
+            });
+        });
+
+        function resetBtn(btn) {
+            btn.disabled = false;
+            btn.innerHTML = `<span>Complete Purchase</span><i data-lucide="credit-card" class="w-5 h-5"></i>`;
+            lucide.createIcons();
+        }
+    </script>
+
+</body>
+</html>

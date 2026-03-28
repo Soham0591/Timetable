@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Content | Pulse Admin</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #030712; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(100px);
+        }
+
+        /* Styling for custom file inputs */
+        .file-input-wrapper:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body class="text-white min-h-screen flex flex-col items-center justify-center p-6 relative overflow-x-hidden">
+
+    <div class="bg-glow -top-40 -right-40 animate-pulse"></div>
+    <div class="bg-glow -bottom-40 -left-40 animate-pulse" style="animation-delay: 2s;"></div>
+
+    <div class="flex items-center space-x-2 mb-10 relative z-10">
+        <div class="w-10 h-10 bg-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/20">
+            <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+        </div>
+        <span class="text-3xl font-black tracking-tighter italic">PULSE<span class="text-purple-500">.</span></span>
+    </div>
+
+    <div class="glass p-8 md:p-12 rounded-[2.5rem] w-full max-w-2xl shadow-2xl relative z-10">
+        
+        <div class="flex items-center justify-between mb-10">
+            <div>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white">Upload Track</h2>
+                <p class="text-gray-500 text-sm mt-1">Deploy new audio content to the platform.</p>
+            </div>
+            <i data-lucide="upload-cloud" class="w-10 h-10 text-purple-500/50"></i>
+        </div>
+
+        <p id="response-message" class="text-center mb-6 text-sm font-medium h-5 transition-all"></p>
+
+        <form id="add-song-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div class="relative md:col-span-2">
+                <i data-lucide="music" class="absolute left-4 top-4 w-5 h-5 text-gray-500"></i>
+                <input type="text" name="title" placeholder="Song Title" required 
+                    class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition">
+            </div>
+
+            <div class="relative">
+                <i data-lucide="user" class="absolute left-4 top-4 w-5 h-5 text-gray-500"></i>
+                <input type="text" name="artist" placeholder="Artist" required 
+                    class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition">
+            </div>
+
+            <div class="relative">
+                <i data-lucide="disc" class="absolute left-4 top-4 w-5 h-5 text-gray-500"></i>
+                <input type="text" name="album" placeholder="Album" 
+                    class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition">
+            </div>
+
+            <div class="relative md:col-span-2">
+                <i data-lucide="clock" class="absolute left-4 top-4 w-5 h-5 text-gray-500"></i>
+                <input type="number" name="duration" placeholder="Duration (seconds)" 
+                    class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition">
+            </div>
+
+            <div class="md:col-span-1">
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-2">Cover Artwork</label>
+                <div class="file-input-wrapper relative border-2 border-dashed border-white/10 rounded-3xl p-6 text-center transition-all cursor-pointer">
+                    <i data-lucide="image" class="mx-auto w-8 h-8 text-gray-600 mb-2"></i>
+                    <p class="text-xs text-gray-500" id="cover-filename">Select Image File</p>
+                    <input type="file" name="cover" accept="image/*" required onchange="updateLabel(this, 'cover-filename')"
+                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                </div>
+            </div>
+
+            <div class="md:col-span-1">
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-2">Audio Master</label>
+                <div class="file-input-wrapper relative border-2 border-dashed border-white/10 rounded-3xl p-6 text-center transition-all cursor-pointer">
+                    <i data-lucide="mic-2" class="mx-auto w-8 h-8 text-gray-600 mb-2"></i>
+                    <p class="text-xs text-gray-500" id="audio-filename">Select Audio File</p>
+                    <input type="file" name="audio" accept="audio/*" required onchange="updateLabel(this, 'audio-filename')"
+                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                </div>
+            </div>
+
+            <button id="submit-btn" class="md:col-span-2 mt-4 bg-purple-600 hover:bg-purple-500 text-white py-5 rounded-2xl font-bold hover:scale-[1.01] active:scale-[0.99] transition shadow-xl flex items-center justify-center space-x-2">
+                <span>Deploy Content</span>
+                <i data-lucide="upload" class="w-5 h-5"></i>
+            </button>
+
+        </form>
+
+        <div class="mt-8 text-center">
+            <a href="AdminDash.html" class="inline-flex items-center text-gray-500 hover:text-white transition text-sm">
+                <i data-lucide="chevron-left" class="w-4 h-4 mr-1"></i> Dashboard Console
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+
+            const form = document.getElementById("add-song-form");
+            const msg = document.getElementById("response-message");
+            const btn = document.getElementById("submit-btn");
+
+            // Function to update the file labels when a file is picked
+            window.updateLabel = (input, id) => {
+                const label = document.getElementById(id);
+                if (input.files.length > 0) {
+                    label.textContent = input.files[0].name;
+                    label.className = "text-xs text-purple-400 font-bold italic";
+                }
+            };
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                
+                // Visual Loading State
+                btn.innerHTML = `<span class="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></span> Deploying Assets...`;
+                btn.disabled = true;
+
+                const data = new FormData(form);
+
+                fetch("http://localhost:8080/api/admin/add-song", {
+                    method: "POST",
+                    body: data
+                })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.message) {
+                        msg.textContent = "Track successfully deployed!";
+                        msg.className = "text-green-400 text-center mb-6";
+                        form.reset();
+                        document.getElementById('cover-filename').textContent = "Select Image File";
+                        document.getElementById('audio-filename').textContent = "Select Audio File";
+                    } else {
+                        msg.textContent = res.error || "Deployment failed";
+                        msg.className = "text-red-400 text-center mb-6";
+                    }
+                    resetBtn();
+                })
+                .catch(() => {
+                    msg.textContent = "Server connection error";
+                    msg.className = "text-red-400 text-center mb-6";
+                    resetBtn();
+                });
+            });
+
+            function resetBtn() {
+                btn.disabled = false;
+                btn.innerHTML = `<span>Deploy Content</span><i data-lucide="upload" class="w-5 h-5"></i>`;
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
